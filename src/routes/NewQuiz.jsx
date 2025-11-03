@@ -3,6 +3,16 @@ import { useState, useRef } from "react";
 export default function NewQuiz() {
   const [questions, setQuestions] = useState([]);
   const formRef = useRef();
+  async function saveToDb() {
+    const response = await fetch(
+      "https://quizinator-a11d8-default-rtdb.firebaseio.com/questions.json",
+      {
+        method: "PUT",
+        body: JSON.stringify(questions),
+      }
+    );
+    console.log(response);
+  }
   function saveCurrentQuestion() {
     const form = formRef.current;
     const formData = new FormData(form);
@@ -33,8 +43,7 @@ export default function NewQuiz() {
       };
       return [...prevQuestions, currentQnA];
     });
-    console.log("data:", data);
-    console.log(questions);
+    saveToDb();
   }
   function saveQuestion(e) {
     e.preventDefault();
