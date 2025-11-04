@@ -1,4 +1,5 @@
-export default function Tile({ title, content, color }) {
+import { NavLink } from "react-router-dom";
+export default function Tile({ title, content }) {
   return (
     <>
       <div

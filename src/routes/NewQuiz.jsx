@@ -1,14 +1,23 @@
 import { Form } from "react-router-dom";
 import { useState, useRef } from "react";
+import NewQuizForm from "../components/NewQuizForm";
 export default function NewQuiz() {
-  const [questions, setQuestions] = useState([]);
+  const [quiz, setQuiz] = useState({});
+  const [showAddQuestionForm, setShowAddQuestionForm] = useState(false);
   const formRef = useRef();
-  async function saveToDb() {
+
+  function addQuizDetails(quiz) {
+    setQuiz({ ...quiz });
+    setShowAddQuestionForm(true);
+  }
+
+  async function saveToDb(updatedQuiz) {
+    // console.log(quiz);
     const response = await fetch(
-      "https://quizinator-a11d8-default-rtdb.firebaseio.com/questions.json",
+      "https://quizinator-a11d8-default-rtdb.firebaseio.com/quizzes.json",
       {
-        method: "PUT",
-        body: JSON.stringify(questions),
+        method: "POST",
+        body: JSON.stringify(updatedQuiz),
       }
     );
     console.log(response);
@@ -17,33 +26,31 @@ export default function NewQuiz() {
     const form = formRef.current;
     const formData = new FormData(form);
     const data = Object.fromEntries(formData.entries());
-    setQuestions((prevQuestions) => {
-      const a = {
+    const newQuestion = {
+      question: data.question,
+      a: {
         content: data.a.trim().length === 0 ? null : data.a,
         isCorrect: data.aCheckbox ? true : false,
-      };
-      const b = {
+      },
+      b: {
         content: data.b.trim().length === 0 ? null : data.b,
         isCorrect: data.bCheckbox ? true : false,
-      };
-      const c = {
+      },
+      c: {
         content: data.c.trim().length === 0 ? null : data.c,
         isCorrect: data.cCheckbox ? true : false,
-      };
-      const d = {
+      },
+      d: {
         content: data.d.trim().length === 0 ? null : data.d,
         isCorrect: data.dCheckbox ? true : false,
-      };
-      const currentQnA = {
-        question: data.question,
-        a: a,
-        b: b,
-        c: c,
-        d: d,
-      };
-      return [...prevQuestions, currentQnA];
-    });
-    saveToDb();
+      },
+    };
+    formRef.current.reset();
+    const updatedQuiz = quiz.questions
+      ? { ...quiz, questions: [...quiz.questions, newQuestion] }
+      : { ...quiz, questions: [newQuestion] };
+    setQuiz(updatedQuiz);
+    return updatedQuiz;
   }
   function saveQuestion(e) {
     e.preventDefault();
@@ -51,27 +58,29 @@ export default function NewQuiz() {
   }
   function finishQuiz(e) {
     e.preventDefault();
-    saveCurrentQuestion();
+    const updatedQuiz = saveCurrentQuestion();
+    console.log("from finish quiz", updatedQuiz);
     //submit to db
-    setTimeout(() => {
-      console.log("from submitted");
-      console.log("all questions:", questions);
-    }, 1000);
+    saveToDb(updatedQuiz);
   }
-  let content = questions.map((question) => {
-    return (
-      <div>
-        <h2>{question.question}</h2>
-        <p>{question.a.content}</p>
-        <p>{question.b.content}</p>
-        <p>{question.c.content}</p>
-        <p>{question.d.content}</p>
-      </div>
-    );
-  });
+  if (quiz.questions) {
+    let content = quiz.questions.map((question) => {
+      return (
+        <div>
+          <h2>{question.question}</h2>
+          <p>{question.a.content}</p>
+          <p>{question.b.content}</p>
+          <p>{question.c.content}</p>
+          <p>{question.d.content}</p>
+        </div>
+      );
+    });
+  }
+
   return (
     <>
-      <div>
+      {!showAddQuestionForm && <NewQuizForm addQuizDetails={addQuizDetails} />}
+      {showAddQuestionForm && (
         <Form
           onSubmit={finishQuiz}
           ref={formRef}
@@ -218,11 +227,11 @@ export default function NewQuiz() {
             </div>
           </div>
         </Form>
-        <div>
-          <h1>Quiz questions</h1>
-          {content}
-        </div>
-      </div>
+      )}
+      {/* <div>
+        <h1>Quiz questions</h1>
+        {content}
+      </div> */}
     </>
   );
 }

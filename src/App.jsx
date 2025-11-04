@@ -3,6 +3,7 @@ import RootLayout from "./routes/RootLayout";
 import HomePage from "./routes/HomePage";
 import QuizHome from "./routes/QuizHome";
 import NewQuiz from "./routes/NewQuiz";
+import ShowQuiz from "./components/ShowQuiz";
 import { RouterProvider, createBrowserRouter } from "react-router-dom";
 function App() {
   const router = createBrowserRouter([
@@ -21,6 +22,10 @@ function App() {
         {
           path: "/quiz/new",
           element: <NewQuiz />,
+        },
+        {
+          path: "/quiz/:quizId",
+          element: <ShowQuiz />,
         },
       ],
     },
