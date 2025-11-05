@@ -13,7 +13,6 @@ export default function QuizHome() {
     setQuizzes(result);
   }
   useEffect(() => {
-    console.log("useEffect");
     fetchData();
   }, []);
 
