@@ -2,17 +2,94 @@ import { useRef } from "react";
 import { useNavigate, Form, useParams } from "react-router-dom";
 export default function EditQuestionForm({ question }) {
   const formRef = useRef();
-  const { quizId } = useParams();
+  const { quizId, questionId } = useParams();
   const Navigate = useNavigate();
+  async function getQuiz() {
+    const response = await fetch(
+      "https://quizinator-a11d8-default-rtdb.firebaseio.com/quizzes.json"
+    );
+    const quizzes = await response.json();
+    const quizzesArray = Object.entries(quizzes);
+    for (let quiz of quizzesArray) {
+      if (quiz[0] === quizId) {
+        return [quiz[1], quizzesArray];
+      }
+    }
+  }
+  async function saveToDb(updatedQuizzes) {
+    // console.log(quiz);
+    const response = await fetch(
+      "https://quizinator-a11d8-default-rtdb.firebaseio.com/quizzes.json",
+      {
+        method: "PUT",
+        body: JSON.stringify(updatedQuizzes),
+      }
+    );
+    console.log(response);
+  }
+
   function handleCancel() {
     Navigate(`/quiz/${quizId}`);
   }
-  function saveQuestion(e) {
+  async function saveQuestion(e) {
     e.preventDefault();
+    const response = await getQuiz();
+    const quiz = response[0];
+    const quizzes = response[1];
     const form = formRef.current;
     const formData = new FormData(form);
     const data = Object.fromEntries(formData.entries());
-    console.log(data);
+    // console.log(data);
+    const newQuestion = {
+      question: data.question,
+      a: {
+        content: data.a.trim().length === 0 ? null : data.a,
+        isCorrect: data.aCheckbox ? true : false,
+      },
+      b: {
+        content: data.b.trim().length === 0 ? null : data.b,
+        isCorrect: data.bCheckbox ? true : false,
+      },
+      c: {
+        content: data.c.trim().length === 0 ? null : data.c,
+        isCorrect: data.cCheckbox ? true : false,
+      },
+      d: {
+        content: data.d.trim().length === 0 ? null : data.d,
+        isCorrect: data.dCheckbox ? true : false,
+      },
+    };
+    console.log("newQuestion, quizId", newQuestion, quizId);
+    console.log("quiz from getquiz:", quiz);
+    const updatedQuestions = quiz.questions.map((question, index) => {
+      if (index === Number(questionId)) {
+        return newQuestion;
+      } else {
+        return question;
+      }
+    });
+    quiz.questions = updatedQuestions;
+    const updatedQuiz = quiz;
+    console.log("quizzes", quizzes);
+    // console.log("Updated questions:", updatedQuestions);
+    // console.log("updated quiz:", updatedQuiz);
+    const updatedQuizzes = quizzes.map((quiz) => {
+      if (quiz[0] === quizId) {
+        return [quiz[0], updatedQuiz];
+      } else {
+        return [quiz[0], quiz[1]];
+      }
+      //   console.log(quiz[0], quiz[1]);
+    });
+    console.log(updatedQuizzes);
+
+    saveToDb(updatedQuizzes);
+    // formRef.current.reset();
+    // const updatedQuiz = quiz.questions
+    //   ? { ...quiz, questions: [...quiz.questions, newQuestion] }
+    //   : { ...quiz, questions: [newQuestion] };
+    // setQuiz(updatedQuiz);
+    // return updatedQuiz;
   }
   return (
     <Form
@@ -20,7 +97,7 @@ export default function EditQuestionForm({ question }) {
       ref={formRef}
       className="w-10/12 flex flex-col justify-center items-center gap-2 border-0 border-gray-200 rounded-sm text-center"
     >
-      <h1 className="text-3xl text-cyan-700">Create new quiz</h1>
+      <h1 className="text-3xl text-cyan-700">Edit Question</h1>
       <div className="flex flex-col gap-1 w-3/4">
         <div className="group flex flex-col w-full mb-5">
           <label className="text-left mb-2 text-xl text-primary">
