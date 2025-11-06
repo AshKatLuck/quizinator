@@ -1,5 +1,5 @@
-import profilePic from "../assets/randProfPic.jpg";
-import logo from "../assets/logo.png";
+import profilePic from "../../assets/randProfPic.jpg";
+import logo from "../../assets/logo.png";
 export default function NavbarTop() {
   return (
     <div className="navbar bg-base-200 shadow-sm flex justify-between">

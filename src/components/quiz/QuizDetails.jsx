@@ -1,5 +1,4 @@
 import ShowSingleQuestion from "./ShowSingleQuestion";
-import Card from "../ui/Card";
 export default function QuizDetails({ quiz }) {
   return (
     <>

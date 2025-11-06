@@ -1,6 +1,6 @@
 import { Form } from "react-router-dom";
 import { useState, useRef } from "react";
-import NewQuizForm from "../components/NewQuizForm";
+import NewQuizForm from "../components/quiz/NewQuizForm";
 export default function NewQuiz() {
   const [quiz, setQuiz] = useState({});
   const [showAddQuestionForm, setShowAddQuestionForm] = useState(false);
@@ -13,14 +13,14 @@ export default function NewQuiz() {
 
   async function saveToDb(updatedQuiz) {
     // console.log(quiz);
-    const response = await fetch(
-      "https://quizinator-a11d8-default-rtdb.firebaseio.com/quizzes.json",
-      {
-        method: "POST",
-        body: JSON.stringify(updatedQuiz),
-      }
-    );
-    console.log(response);
+    const response = await fetch("http://localhost:3000/quiz", {
+      method: "POST",
+      body: JSON.stringify(updatedQuiz),
+      headers: {
+        "Content-Type": "application/json",
+      },
+    });
+    console.log(JSON.stringify(updatedQuiz));
   }
   function saveCurrentQuestion() {
     const form = formRef.current;

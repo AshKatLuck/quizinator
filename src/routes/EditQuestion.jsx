@@ -1,5 +1,5 @@
 import { useLoaderData } from "react-router-dom";
-import EditQuestionForm from "../components/editQuestionForm";
+import EditQuestionForm from "../components/quiz/EditQuestionForm";
 export default function EditQuestion() {
   const question = useLoaderData();
   return (

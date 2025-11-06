@@ -1,6 +1,6 @@
 import { Outlet } from "react-router-dom";
-import NavbarTop from "../components/NavbarTop";
-import Menu from "../components/Menu";
+import NavbarTop from "../components/nav/NavbarTop";
+import Menu from "../components/nav/Menu";
 export default function RootLayout() {
   return (
     <div className="flex flex-col h-screen">

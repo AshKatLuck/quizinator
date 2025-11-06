@@ -2,7 +2,7 @@ import { useLoaderData } from "react-router-dom";
 import QuizDetails from "./QuizDetails";
 export default function ShowQuiz() {
   const quiz = useLoaderData();
-  console.log(quiz);
+  // console.log(quiz);
   return <QuizDetails quiz={quiz} />;
 }
 export async function loader({ request, params }) {
