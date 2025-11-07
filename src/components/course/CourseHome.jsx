@@ -1,6 +1,8 @@
-import AddCourseTile from "../components/course/AddCourseTile";
-import ShowCourseList from "../components/course/ShowCourseList";
+import AddCourseTile from "./AddCourseTile";
+import ShowCourseList from "./ShowCourseList";
+import { useRouteLoaderData } from "react-router-dom";
 export default function CourseHome() {
+  const courses = useRouteLoaderData("courses");
   return (
     <>
       <div className="flex flex-col items-center border-gray-200 shadow-sm border-2 w-4/5 h-auto rounded-sm">
@@ -9,7 +11,7 @@ export default function CourseHome() {
         </div>
 
         <div className="w-3/4 text-left h-auto">
-          <ShowCourseList />
+          <ShowCourseList courses={courses} />
         </div>
       </div>
     </>

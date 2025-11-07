@@ -7,9 +7,12 @@ import ShowQuiz, { loader as showQuizLoader } from "./components/quiz/ShowQuiz";
 import EditQuestion, {
   loader as editQuestionLoader,
 } from "./routes/EditQuestion";
-import CourseHome from "./routes/CourseHome";
+import CourseLayout, { loader as coursesLoader } from "./routes/CourseLayout";
+import CourseHome from "./components/course/CourseHome";
 import AddCourse from "./components/course/AddCourse";
-
+import CourseDetails, {
+  loader as courseDetailsLoader,
+} from "./components/course/CourseDetails";
 import { RouterProvider, createBrowserRouter } from "react-router-dom";
 function App() {
   const router = createBrowserRouter([
@@ -41,11 +44,42 @@ function App() {
         },
         {
           path: "/course",
-          element: <CourseHome />,
-        },
-        {
-          path: "/course/new",
-          element: <AddCourse />,
+          id: "courses",
+          element: <CourseLayout />,
+          loader: coursesLoader,
+          children: [
+            {
+              path: "/course",
+              element: <CourseHome />,
+            },
+            {
+              path: "/course/new",
+              element: <AddCourse />,
+            },
+            {
+              path: "/course/:courseId",
+              element: <CourseDetails />,
+              loader: courseDetailsLoader,
+            },
+            {
+              path: "/course/:courseId/quiz",
+              element: <QuizHome />,
+            },
+            {
+              path: "/course/:courseId/quiz/new",
+              element: <NewQuiz />,
+            },
+            {
+              path: "/course/:courseId/quiz/:quizId",
+              element: <ShowQuiz />,
+              loader: showQuizLoader,
+            },
+            {
+              path: "/course/:courseId/quiz/:quizId/edit/:questionId",
+              element: <EditQuestion />,
+              loader: editQuestionLoader,
+            },
+          ],
         },
       ],
     },

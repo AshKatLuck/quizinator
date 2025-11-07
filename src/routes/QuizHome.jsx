@@ -42,3 +42,16 @@ export default function QuizHome() {
     </>
   );
 }
+
+export async function loader({ request, params }) {
+  const { courseId } = params;
+  if (courseId) {
+    const response = await fetch(`http://localhost:3000/:courseId/quiz`);
+    const courses = await response.json();
+    return courses;
+  } else {
+    const response = await fetch(`http://localhost:3000/quiz`);
+    const courses = await response.json();
+    return courses;
+  }
+}
