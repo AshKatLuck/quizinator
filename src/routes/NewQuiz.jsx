@@ -1,10 +1,12 @@
-import { Form } from "react-router-dom";
+import { Form, useNavigate, useParams } from "react-router-dom";
 import { useState, useRef } from "react";
 import NewQuizForm from "../components/quiz/NewQuizForm";
 export default function NewQuiz() {
   const [quiz, setQuiz] = useState({});
   const [showAddQuestionForm, setShowAddQuestionForm] = useState(false);
   const formRef = useRef();
+  const Navigate = useNavigate();
+  const { courseId } = useParams();
 
   function addQuizDetails(quiz) {
     setQuiz({ ...quiz });
@@ -21,29 +23,40 @@ export default function NewQuiz() {
       },
     });
     console.log(JSON.stringify(updatedQuiz));
+    console.log({ response });
+    console.log(response.status);
+    if (response.status == 200) {
+      Navigate(`/course/${courseId}`);
+    } else {
+      //Error Handling
+      console.error("Could not submit the quiz");
+    }
   }
   function saveCurrentQuestion() {
+    let choices = [];
     const form = formRef.current;
     const formData = new FormData(form);
     const data = Object.fromEntries(formData.entries());
     const newQuestion = {
       question: data.question,
-      a: {
-        content: data.a.trim().length === 0 ? null : data.a,
-        isCorrect: data.aCheckbox ? true : false,
-      },
-      b: {
-        content: data.b.trim().length === 0 ? null : data.b,
-        isCorrect: data.bCheckbox ? true : false,
-      },
-      c: {
-        content: data.c.trim().length === 0 ? null : data.c,
-        isCorrect: data.cCheckbox ? true : false,
-      },
-      d: {
-        content: data.d.trim().length === 0 ? null : data.d,
-        isCorrect: data.dCheckbox ? true : false,
-      },
+      choices: [
+        {
+          content: data.a.trim().length === 0 ? null : data.a,
+          isCorrect: data.aCheckbox ? true : false,
+        },
+        {
+          content: data.b.trim().length === 0 ? null : data.b,
+          isCorrect: data.bCheckbox ? true : false,
+        },
+        {
+          content: data.c.trim().length === 0 ? null : data.c,
+          isCorrect: data.cCheckbox ? true : false,
+        },
+        {
+          content: data.d.trim().length === 0 ? null : data.d,
+          isCorrect: data.dCheckbox ? true : false,
+        },
+      ],
     };
     formRef.current.reset();
     const updatedQuiz = quiz.questions
@@ -68,10 +81,13 @@ export default function NewQuiz() {
       return (
         <div>
           <h2>{question.question}</h2>
-          <p>{question.a.content}</p>
+          {question.choices.map((choice) => (
+            <p>{choice.content}</p>
+          ))}
+          {/* <p>{question.choice[0].content}</p>
           <p>{question.b.content}</p>
           <p>{question.c.content}</p>
-          <p>{question.d.content}</p>
+          <p>{question.d.content}</p> */}
         </div>
       );
     });

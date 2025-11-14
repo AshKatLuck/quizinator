@@ -2,7 +2,7 @@ import profilePic from "../../assets/randProfPic.jpg";
 import logo from "../../assets/logo.png";
 export default function NavbarTop() {
   return (
-    <div className="navbar bg-base-200 shadow-sm flex justify-between">
+    <div className="navbar bg-gray-300 shadow-sm flex justify-between">
       <div className="flex gap-2">
         <img src={logo} alt="logo" className="w-10 rounded-full" />
         <a className="btn btn-ghost text-3xl text-primary font-bold">

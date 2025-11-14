@@ -1,18 +1,21 @@
-import { Form } from "react-router-dom";
+import { Form, useParams } from "react-router-dom";
 import { useState, useRef } from "react";
 export default function NewQuizForm({ addQuizDetails }) {
   const formRef = useRef();
+  const { courseId } = useParams();
   function handleSubmitForm(e) {
     e.preventDefault();
     const form = formRef.current;
     const formData = new FormData(form);
     const data = Object.fromEntries(formData.entries());
 
-    data.date = new Date().toLocaleString("en-US", {
+    data.dateCreated = new Date().toLocaleString("en-US", {
       year: "numeric",
       month: "long",
       day: "numeric",
     });
+    data.lastModified = data.dateCreated;
+    data.courseId = courseId;
     formRef.current.reset();
     addQuizDetails(data);
   }
@@ -36,8 +39,8 @@ export default function NewQuizForm({ addQuizDetails }) {
             type="text"
             placeholder="Type Quiz name Here"
             className="border-b-3 border-blue-300 focus:outline-none p-1"
-            name="quizName"
-            id="quizName"
+            name="title"
+            id="title"
           />
         </div>
         <div className="group flex flex-col w-full mb-5">
@@ -46,8 +49,8 @@ export default function NewQuizForm({ addQuizDetails }) {
             type="text"
             placeholder="Type Course name Here"
             className="border-b-3 border-blue-300 focus:outline-none p-1"
-            name="course"
-            id="course"
+            name="courseCode"
+            id="courseCode"
           />
         </div>
         <div className="group flex flex-col w-full mb-5">
@@ -55,8 +58,8 @@ export default function NewQuizForm({ addQuizDetails }) {
           <input
             type="date"
             className="border-b-3 border-blue-300 focus:outline-none p-1"
-            name="date"
-            id="date"
+            name="dateCreated"
+            id="dateCreated"
           />
         </div>
       </div>

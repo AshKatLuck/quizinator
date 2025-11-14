@@ -54,16 +54,16 @@ export default function ShowSingleQuestion({ question, index }) {
           </span>
         </div>
         <ul className="mb-5">
-          {choices.map((choice) => (
+          {choices.map((choice, index) => (
             <li
               key={choice}
               className={`p-2 border-gray-500 ${
-                question[choice].isCorrect
+                question.choices[index].isCorrect
                   ? "bg-green-500 text-success-content"
                   : "bg-gray-200"
               }`}
             >
-              {question[choice].content}
+              {question.choices[index].content}
             </li>
           ))}
         </ul>
