@@ -14,6 +14,9 @@ import AddCourse from "./components/course/AddCourse";
 import CourseDetails, {
   loader as courseDetailsLoader,
 } from "./components/course/CourseDetails";
+import StartQuiz, {
+  loader as startQuizLoader,
+} from "./components/quiz/StartQuiz";
 import { RouterProvider, createBrowserRouter } from "react-router-dom";
 function App() {
   const router = createBrowserRouter([
@@ -34,6 +37,11 @@ function App() {
           path: "/quiz/:quizId",
           element: <ShowQuiz />,
           loader: showQuizLoader,
+        },
+        {
+          path: "/quiz/:quizId/start",
+          element: <StartQuiz />,
+          loader: startQuizLoader,
         },
         // {
         //   path: "/quiz/new",
