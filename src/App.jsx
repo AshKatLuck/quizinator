@@ -1,12 +1,10 @@
 import "./App.css";
 import RootLayout from "./routes/RootLayout";
 import HomePage from "./routes/HomePage";
-import QuizHome from "./routes/QuizHome";
+import QuizHome, { loader as quizLoader } from "./routes/QuizHome";
 import NewQuiz from "./routes/NewQuiz";
 import ShowQuiz, { loader as showQuizLoader } from "./components/quiz/ShowQuiz";
-import QuizDetails, {
-  loader as quizDetailsLoader,
-} from "./components/quiz/QuizDetails";
+import QuizDetails from "./components/quiz/QuizDetails";
 import EditQuestion, {
   loader as editQuestionLoader,
 } from "./routes/EditQuestion";
@@ -27,14 +25,16 @@ function App() {
       path: "/",
       element: <RootLayout />,
       children: [
-        // {
-        //   path: "/",
-        //   element: <HomePage />,
-        // },
-        // {
-        //   path: "/quiz",
-        //   element: <QuizHome />,
-        // },
+        {
+          path: "/quiz",
+          element: <QuizHome />,
+          loader: quizLoader,
+        },
+        {
+          path: "/quiz/:quizId",
+          element: <ShowQuiz />,
+          loader: showQuizLoader,
+        },
         // {
         //   path: "/quiz/new",
         //   element: <NewQuiz />,
@@ -79,7 +79,6 @@ function App() {
             {
               path: "/course/:courseId/quiz/:quizId",
               element: <QuizDetails />,
-              loader: quizDetailsLoader,
             },
             {
               path: "/course/:courseId/quiz/:quizId/edit/:questionId",

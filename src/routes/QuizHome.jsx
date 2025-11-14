@@ -2,27 +2,22 @@ import Card from "../ui/Card";
 import Tile from "../ui/Tile";
 import { NavLink } from "react-router-dom";
 import { useEffect, useState } from "react";
+import { useLoaderData } from "react-router-dom";
 
 export default function QuizHome() {
   const [quizzes, setQuizzes] = useState();
-  async function fetchData() {
-    const response = await fetch(
-      "https://quizinator-a11d8-default-rtdb.firebaseio.com/quizzes.json"
-    );
-    const result = await response.json();
-    setQuizzes(result);
-  }
+  const loadedQuizzes = useLoaderData();
   useEffect(() => {
-    fetchData();
+    setQuizzes(loadedQuizzes);
   }, []);
 
   let content = <p>Loading</p>;
   if (quizzes) {
-    const quizArray = Object.entries(quizzes);
+    // const quizArray = Object.entries(quizzes);
 
-    content = quizArray.map((quiz) => (
-      <NavLink to={`/quiz/${quiz[0]}`} key={quiz[1].quizName}>
-        <Tile title={quiz[1].quizName} />
+    content = quizzes.map((quiz) => (
+      <NavLink to={`/quiz/${quiz._id}`} key={quiz._id}>
+        <Tile title={quiz.title} />
       </NavLink>
     ));
   }
@@ -45,13 +40,14 @@ export default function QuizHome() {
 
 export async function loader({ request, params }) {
   const { courseId } = params;
+
   if (courseId) {
     const response = await fetch(`http://localhost:3000/:courseId/quiz`);
-    const courses = await response.json();
-    return courses;
+    const quizzes = await response.json();
+    return quizzes;
   } else {
     const response = await fetch(`http://localhost:3000/quiz`);
-    const courses = await response.json();
-    return courses;
+    const quizzes = await response.json();
+    return quizzes;
   }
 }

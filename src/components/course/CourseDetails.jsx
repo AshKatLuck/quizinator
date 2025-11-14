@@ -4,7 +4,7 @@ export default function CourseDetails() {
   const data = useLoaderData();
   const course = data.course;
   const quizzes = data.quizzes;
-  console.log(quizzes);
+
   const Navigate = useNavigate();
   function handleAddCourse() {
     Navigate(`/course/${course._id}/quiz/new`);
