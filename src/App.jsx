@@ -18,6 +18,7 @@ import StartQuiz, {
   loader as startQuizLoader,
 } from "./components/quiz/StartQuiz";
 import { RouterProvider, createBrowserRouter } from "react-router-dom";
+import { CurrentQuizProvider } from "./components/shop/CurrentQuizContext";
 function App() {
   const router = createBrowserRouter([
     {
@@ -100,7 +101,9 @@ function App() {
   ]);
   return (
     <>
-      <RouterProvider router={router}></RouterProvider>
+      <CurrentQuizProvider>
+        <RouterProvider router={router}></RouterProvider>
+      </CurrentQuizProvider>
     </>
   );
 }
