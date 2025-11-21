@@ -14,14 +14,29 @@ function currentQuizReducer(state, action) {
       questionId: action.payload.questionId,
       choiceId: action.payload.choiceId,
     };
-    console.log(state.currentQuizWithUserAnswers);
-    console.log("ADD ANSWER DISPACHED");
+    const currentQuizWithUserAnswers = [...state.currentQuizWithUserAnswers];
+    const exists = currentQuizWithUserAnswers.find(
+      (qna) => qna.questionId === newAnswer.questionId
+    );
+    // console.log({ exists });
+    let newQuizWithUserAnswers = null;
+    if (exists) {
+      newQuizWithUserAnswers = currentQuizWithUserAnswers.map((qna) => {
+        if (qna.questionId === newAnswer.questionId) {
+          return newAnswer;
+        } else {
+          return qna;
+        }
+      });
+    } else {
+      newQuizWithUserAnswers = [...currentQuizWithUserAnswers, newAnswer];
+    }
+
+    // console.log({ currentQuizWithUserAnswers });
+
     return {
       ...state,
-      currentQuizWithUserAnswers: [
-        ...state.currentQuizWithUserAnswers,
-        newAnswer,
-      ],
+      currentQuizWithUserAnswers: [...newQuizWithUserAnswers],
     };
   } else if (action.type == "MODIFY_ANSWER") {
     console.log("MODIFY ANSWER DISPATCHED");
@@ -44,8 +59,8 @@ export const CurrentQuizProvider = ({ children }) => {
   );
 
   function addUserAnswerToQuiz(questionId, choiceId) {
-    console.log("In add user");
-    console.log({ questionId }, { choiceId });
+    // console.log("In add user");
+    // console.log({ questionId }, { choiceId });
     setCurrentQuizDispatch({
       type: "ADD_ANSWER",
       payload: {

@@ -19,6 +19,7 @@ import StartQuiz, {
 } from "./components/quiz/StartQuiz";
 import { RouterProvider, createBrowserRouter } from "react-router-dom";
 import { CurrentQuizProvider } from "./components/shop/CurrentQuizContext";
+import QuizResults from "./routes/QuizResults";
 function App() {
   const router = createBrowserRouter([
     {
@@ -43,6 +44,10 @@ function App() {
           path: "/quiz/:quizId/start",
           element: <StartQuiz />,
           loader: startQuizLoader,
+        },
+        {
+          path: "/quiz/:quizId/results",
+          element: <QuizResults />,
         },
         // {
         //   path: "/quiz/new",

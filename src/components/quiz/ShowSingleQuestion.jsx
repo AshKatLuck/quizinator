@@ -1,71 +1,112 @@
 import { useParams } from "react-router-dom";
 import { NavLink } from "react-router-dom";
-export default function ShowSingleQuestion({ question, index }) {
+import { IoCheckmarkCircleOutline } from "react-icons/io5";
+import EditIcon from "../../assets/icons/EditIcon";
+import DeleteIcon from "../../assets/icons/DeleteIcon";
+import CorrectIcon from "../../assets/icons/CorrectIcon";
+import WrongIcon from "../../assets/icons/WrongIcon";
+import UnAttemptedIcon from "../../assets/icons/UnAttemptedIcon";
+export default function ShowSingleQuestion({
+  question,
+  index,
+  userChoice,
+  isResult,
+}) {
   const { quizId } = useParams();
+  let icon;
+  let answerStatus = null; //0 for unanswered, 1 for right, -1 for wrong
+  function getAnswerStatus() {
+    let answerStatus;
+    console.log({ userChoice });
+    if (!userChoice) {
+      console.log("null");
+      answerStatus = 0;
+      return answerStatus;
+    }
+    question.choices.forEach((choice) => {
+      if (choice.isCorrect) {
+        console.log({ choice });
+        if (choice._id === userChoice) {
+          console.log("Correct");
+          answerStatus = 1;
+          return answerStatus;
+        } else {
+          console.log("Wrong");
+          answerStatus = -1;
+          return answerStatus;
+        }
+      }
+    });
+    return answerStatus;
+  }
+
+  if (isResult) {
+    answerStatus = getAnswerStatus();
+    console.log({ answerStatus });
+    if (answerStatus === 1) {
+      icon = <CorrectIcon />;
+    } else if (answerStatus === 0) {
+      icon = <UnAttemptedIcon />;
+    } else if (answerStatus === -1) {
+      icon = <WrongIcon />;
+    }
+  }
+
   const choices = ["a", "b", "c", "d"];
   return (
     <>
       <div>
         <div className="p-2 bg-gray-400 rounded-sm flex justify-between">
-          <div className="w-11/12">
-            <span className="mr-3">{index + 1}.</span>
-            <span className="">{question.question}</span>
+          <div className="w-11/12 flex flex-wrap items-center gap-2">
+            <span className="mr-3 font-semibold">{index + 1}.</span>
+            <span className="flex-1">{question.question}</span>
           </div>
-
-          <span>
-            <NavLink to={`/quiz/${quizId}/edit/${index}`}>
-              <svg
-                className="w-6 h-6 text-gray-100 dark:text-white hover:scale-110 active:scale-95"
-                aria-hidden="true"
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                fill="none"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  stroke="currentColor"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                  d="m14.304 4.844 2.852 2.852M7 7H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-4.5m2.409-9.91a2.017 2.017 0 0 1 0 2.853l-6.844 6.844L8 14l.713-3.565 6.844-6.844a2.015 2.015 0 0 1 2.852 0Z"
-                />
-              </svg>
-            </NavLink>
-          </span>
-          <span>
-            <svg
-              className="w-[24px] h-[24px] text-gray-100 dark:text-white hover:scale-110 active:scale-95"
-              aria-hidden="true"
-              xmlns="http://www.w3.org/2000/svg"
-              width="24"
-              height="24"
-              fill="none"
-              viewBox="0 0 24 24"
-            >
-              <path
-                stroke="currentColor"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="1.8"
-                d="M5 7h14m-9 3v8m4-8v8M10 3h4a1 1 0 0 1 1 1v3H9V4a1 1 0 0 1 1-1ZM6 7h12v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V7Z"
-              />
-            </svg>
-          </span>
+          {isResult && <span className="">{icon}</span>}
+          {!isResult && (
+            <>
+              <span>
+                <NavLink to={`/quiz/${quizId}/edit/${index}`}>
+                  <EditIcon />
+                </NavLink>
+              </span>
+              <span>
+                <DeleteIcon />
+              </span>
+            </>
+          )}
         </div>
         <ul className="mb-5">
-          {choices.map((choice, index) => (
-            <li
-              key={choice}
-              className={`p-2 border-gray-500 ${
-                question.choices[index].isCorrect
-                  ? "bg-green-500 text-success-content"
-                  : "bg-gray-200"
-              }`}
-            >
-              {question.choices[index].content}
-            </li>
-          ))}
+          {choices.map((choice, index) => {
+            let highlightClassNames = "";
+            let isRightOrWrong = false;
+            if (question.choices[index].isCorrect) {
+              highlightClassNames = "bg-green-500 text-success-content";
+              isRightOrWrong = true;
+            }
+            if (
+              !question.choices[index].isCorrect &&
+              userChoice === question.choices[index]._id
+            ) {
+              highlightClassNames = "bg-red-500 text-success-content";
+              isRightOrWrong = true;
+            }
+            if (!isRightOrWrong) {
+              highlightClassNames = "bg-gray-200";
+            }
+
+            return (
+              <li
+                key={choice}
+                className={`p-2 border-gray-500 ${highlightClassNames}`}
+              >
+                {
+                  <div>
+                    <span>{question.choices[index].content}</span>
+                  </div>
+                }
+              </li>
+            );
+          })}
         </ul>
       </div>
     </>
