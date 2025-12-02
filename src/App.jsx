@@ -20,11 +20,28 @@ import StartQuiz, {
 import { RouterProvider, createBrowserRouter } from "react-router-dom";
 import { CurrentQuizProvider } from "./components/shop/CurrentQuizContext";
 import QuizResults from "./routes/QuizResults";
+import { AuthProvider } from "./components/shop/AuthContext";
+import Login, { action as loginAction } from "./components/auth/Login";
+import Register, { action as registerAction } from "./components/auth/Register";
+import ErrorPage from "./components/ErrorPage";
 function App() {
   const router = createBrowserRouter([
+    // {
+    //   path: "/",
+    //   element: <Login />,
+    //   // errorElement: <ErrorPage />,
+    // },
     {
-      path: "/",
-      element: <HomePage />,
+      path: "/auth/login",
+      element: <Login />,
+      errorElement: <ErrorPage />,
+      action: loginAction,
+    },
+    {
+      path: "/auth/register",
+      element: <Register />,
+      errorElement: <ErrorPage />,
+      action: registerAction,
     },
     {
       path: "/",
@@ -49,20 +66,7 @@ function App() {
           path: "/quiz/:quizId/results",
           element: <QuizResults />,
         },
-        // {
-        //   path: "/quiz/new",
-        //   element: <NewQuiz />,
-        // },
-        // {
-        //   path: "/quiz/:quizId",
-        //   element: <ShowQuiz />,
-        //   loader: showQuizLoader,
-        // },
-        // {
-        //   path: "/quiz/:quizId/edit/:questionId",
-        //   element: <EditQuestion />,
-        //   loader: editQuestionLoader,
-        // },
+
         {
           path: "/course",
           id: "courses",
@@ -106,9 +110,11 @@ function App() {
   ]);
   return (
     <>
-      <CurrentQuizProvider>
-        <RouterProvider router={router}></RouterProvider>
-      </CurrentQuizProvider>
+      <AuthProvider>
+        <CurrentQuizProvider>
+          <RouterProvider router={router}></RouterProvider>
+        </CurrentQuizProvider>
+      </AuthProvider>
     </>
   );
 }

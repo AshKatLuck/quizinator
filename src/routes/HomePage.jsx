@@ -4,7 +4,7 @@ import logo from "../assets/logoNew.png";
 import { useRef } from "react";
 import NavbarTop from "../components/nav/NavbarTop";
 
-import Register from "../components/auth/register";
+import Register from "../components/auth/Register";
 export default function HomePage() {
   const formRef = useRef();
   function getFormData() {
